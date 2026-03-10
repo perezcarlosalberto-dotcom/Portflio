@@ -1,13 +1,5 @@
 //HACER CLICK DENTRO DE UN PROYECTO
 
-const todaslastarjetas = document.querySelectorAll('.proyecto-card');
-
-todaslastarjetas.forEach(tarjeta => {
-    tarjeta.addEventListener('click', () => {
-        const proyectoId = tarjeta.querySelector('h3').innerText;
-        alert(`Has hecho clic en el proyecto con ID: ${proyectoId}`);
-    });
-});
 const botonVerProyectos = document.getElementById('ver-misproyectos');
 const tarjetas = document.querySelectorAll('.proyecto-card');
 botonVerProyectos.addEventListener('click', () => {
@@ -35,4 +27,33 @@ contenedor.addEventListener('click', (event) => {
         const proyectoId = tarjeta.querySelector('h3').innerText;
         alert(`Has hecho clic en el proyecto con ID: ${proyectoId}`);
     }
-}); 
+});
+async function cargarProyectos() {
+    try {
+        const response = await fetch('https://api.github.com/users/perezcarlosalberto-dotcom/repos');
+
+        if (!response.ok) {
+            throw new Error('No se pudieron cargar los repositorios');
+        }
+
+        const proyectos = await response.json();
+        const contenedor = document.getElementById('proyectos');
+
+        contenedor.innerHTML = '';
+
+        proyectos.forEach(proyecto => {
+            const tarjeta = document.createElement('div');
+            tarjeta.classList.add('proyecto-card');
+            tarjeta.innerHTML = `
+                <h3>${proyecto.name}</h3>
+                <p>${proyecto.description || 'Sin descripción'}</p>
+                <a href="${proyecto.html_url}" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
+            `;
+            contenedor.appendChild(tarjeta);
+        });
+    } catch (error) {
+        console.error('Error al cargar proyectos:', error);
+    }
+}
+
+        
