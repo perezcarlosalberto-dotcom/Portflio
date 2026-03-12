@@ -1,19 +1,24 @@
-//HACER CLICK DENTRO DE UN PROYECTO
-
 const botonVerProyectos = document.getElementById('ver-misproyectos');
-const tarjetas = document.querySelectorAll('.proyecto-card');
+
 botonVerProyectos.addEventListener('click', () => {
+    const tarjetas = document.querySelectorAll('.proyecto-card');
     tarjetas.forEach(tarjeta => {
-        tarjeta.style.backgroundColor = 'gray'; 
+        const esGris = tarjeta.style.backgroundColor === 'gray'
+        if (esGris) {
+            tarjeta.style.backgroundColor = 'white'
+            tarjeta.style.color = 'black'
+        } else {
+            tarjeta.style.backgroundColor = 'gray'
+            tarjeta.style.color = 'white'
+        }
     });
-    
 });
 const UI = {
     cuerpo: document.body,
     changecolor: function() {
         const isgray = this.cuerpo.style.backgroundColor === 'gray';
-        this.cuerpo.style.backgroundColor = isgray ? 'gray' : 'white';
-        this.cuerpo.style.color = isgray ? 'white' : 'black';
+        this.cuerpo.style.backgroundColor = isgray ? 'white' : 'gray';
+        this.cuerpo.style.color = isgray ? 'black' : 'white';
     }
 };
 const botonCambiarTema = document.getElementById('cambiar-tema');   
@@ -29,31 +34,31 @@ contenedor.addEventListener('click', (event) => {
     }
 });
 async function cargarProyectos() {
+    const contenedor = document.getElementById("contenedor-proyectos");
+
     try {
-        const response = await fetch('https://api.github.com/users/perezcarlosalberto-dotcom/repos');
-
-        if (!response.ok) {
-            throw new Error('No se pudieron cargar los repositorios');
-        }
-
+        const response = await fetch("https://api.github.com/users/perezcarlosalberto-dotcom/repos");
         const proyectos = await response.json();
-        const contenedor = document.getElementById('proyectos');
 
-        contenedor.innerHTML = '';
+        console.log(proyectos);
 
-        proyectos.forEach(proyecto => {
-            const tarjeta = document.createElement('div');
-            tarjeta.classList.add('proyecto-card');
-            tarjeta.innerHTML = `
-                <h3>${proyecto.name}</h3>
-                <p>${proyecto.description || 'Sin descripción'}</p>
-                <a href="${proyecto.html_url}" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
+        contenedor.innerHTML = "";
+
+        proyectos.forEach((repo) => {
+            const card = document.createElement("div");
+            card.classList.add("proyecto-card");
+
+            card.innerHTML = `
+                <h3>${repo.name}</h3>
+                <p>${repo.description || "Sin descripción"}</p>
+                <a href="${repo.html_url}" target="_blank">Ver repositorio</a>
             `;
-            contenedor.appendChild(tarjeta);
+
+            contenedor.appendChild(card);
         });
     } catch (error) {
-        console.error('Error al cargar proyectos:', error);
+        console.error("Error al cargar repositorios:", error);
     }
 }
-
+cargarProyectos();
         
